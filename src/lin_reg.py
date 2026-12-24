@@ -35,7 +35,6 @@ class MyLinearRegression:
         """Convert y to a float array of shape (n_samples,)."""
         y = np.asarray(y, dtype=float)
         if y.ndim != 1:
-            # (n, 1) would silently broadcast X_b @ w - y into an (n, n) matrix
             raise ValueError(f"y must be 1D (n_samples,), got shape {y.shape}")
         if y.shape[0] != n_samples:
             raise ValueError(f"X has {n_samples} rows but y has {y.shape[0]}")
@@ -49,9 +48,6 @@ class MyLinearRegression:
 
     def fit_normal(self, X, y):
         """Fit with the normal equation: solve (X_bᵀ X_b) w = X_bᵀ y.
-
-        np.linalg.solve is used instead of inverting X_bᵀ X_b: it is faster
-        and numerically more stable.
 
         Args:
             X: features, shape (n_samples, n_features), without a bias column.
